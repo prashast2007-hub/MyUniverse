@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Universe Named After You ✨</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080511;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    background-color: #080511;
+    background-image: url("images/bg.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(5, 3, 15, 0.35),
+        transparent 25%,
+        transparent 75%,
+        rgba(5, 3, 15, 0.35)
+    );
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 24px 15px 0;
+    width: 100%;
+    animation: fadeIn 2s ease;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    font-weight: 600;
+    color: #fff3d1;
+    text-shadow: 0 0 18px #d9a8ff, 0 0 35px #8d4eff;
+    letter-spacing: 1px;
+    transform: translateY(-15px);
+}
+
+.hero-content p {
+    font-size: clamp(0.75rem, 1.5vw, 1rem);
+    letter-spacing: 3px;
+    color: #e8d9ff;
+    margin-top: 5px;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 30px;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    padding: 10px;
+}
+
+.hero-bottom p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: #f5dfff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #c18bff;
+}
+
+.scroll-text {
+    font-size: 0.7rem;
+    color: #d6c2ff;
+    letter-spacing: 3px;
+    margin-top: 12px;
+    animation: pulse 2s infinite;
+}
+
+.section {
+    min-height: 85vh;
+    padding: 100px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(
+        ellipse at top,
+        #24123f 0%,
+        #10091f 45%,
+        #080511 100%
+    );
+    position: relative;
+}
+
+.note {
+    max-width: 750px;
+    padding: 40px 25px;
+}
+
+.note h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    color: #f4d9ff;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px #a45cff;
+}
+
+.note p {
+    color: #e5d8f4;
+    font-size: 1rem;
+    line-height: 2.1;
+    font-weight: 300;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 40px;
+}
+
+button {
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    border: 1px solid rgba(255, 220, 255, 0.6);
+    color: white;
+    background: linear-gradient(135deg, #7b3fc5, #bd65a9);
+    padding: 14px 25px;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(180, 100, 255, 0.25);
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 30px rgba(205, 140, 255, 0.65);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080511;
+    color: #bca5d9;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+}
+
+/* Floating background stars */
+
+.star {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 10px 2px #d5a5ff;
+    pointer-events: none;
+    z-index: 5;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* Modal */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(5, 2, 15, 0.88);
+    backdrop-filter: blur(12px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.5s ease;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 550px;
+    min-height: 330px;
+    padding: 45px 30px;
+    border: 1px solid rgba(220, 170, 255, 0.45);
+    border-radius: 25px;
+    background: linear-gradient(145deg, #211035, #10091e);
+    box-shadow: 0 0 50px rgba(157, 83, 255, 0.3);
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    font-size: 1.5rem;
+    padding: 5px 10px;
+}
+
+.slide-number {
+    color: #d7aaff;
+    letter-spacing: 3px;
+    font-size: 0.7rem;
+    margin-bottom: 20px;
+}
+
+.modal-box h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: #f5d9ff;
+    margin-bottom: 20px;
+}
+
+.modal-box p {
+    line-height: 1.9;
+    color: #eadcf8;
+    font-size: 0.95rem;
+    font-weight: 300;
+}
+
+.modal-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* Wish star */
+
+.wish-star {
+    font-size: 4rem;
+    color: #ffe4a3;
+    text-shadow: 0 0 20px #ffcb66, 0 0 50px #c78aff;
+    animation: wishGlow 1.5s infinite alternate;
+    margin-bottom: 20px;
+}
+
+@keyframes wishGlow {
+    from {
+        transform: scale(0.9);
+        filter: brightness(0.8);
+    }
+    to {
+        transform: scale(1.15);
+        filter: brightness(1.5);
+    }
+}
+
+.wish-message {
+    display: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem !important;
+    color: #ffe4c4 !important;
+}
+
+/* Shooting stars */
+
+.shooting-star {
+    position: fixed;
+    top: -10%;
+    left: 50%;
+    width: 3px;
+    height: 130px;
+    background: linear-gradient(transparent, #fff, #ffe6a3);
+    box-shadow: 0 0 15px #fff, 0 0 30px #d9a5ff;
+    border-radius: 50%;
+    z-index: 30;
+    pointer-events: none;
+    opacity: 0;
+    transform: rotate(45deg);
+    animation: shootingFall 2s linear forwards;
+}
+
+@keyframes shootingFall {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(45deg);
+    }
+    15% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(350px, 650px) rotate(45deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        min-height: 100svh;
+        background-size: contain;
+    }
+
+    .hero-content {
+        padding-top: 18px;
+    }
+
+    .hero h1 {
+        font-size: 2.3rem;
+        transform: translateY(-10px);
+    }
+
+    .hero-content p {
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+    }
+
+    .hero-bottom {
+        bottom: 20px;
+    }
+
+    .hero-bottom p {
+        font-size: 1.1rem;
+    }
+
+    .section {
+        padding: 70px 18px;
+    }
+
+    .note p {
+        font-size: 0.9rem;
+    }
+
+    .modal-box {
+        padding: 45px 22px 30px;
+        min-height: 350px;
+    }
+
+    .modal-box h2 {
+        font-size: 2.1rem;
+    }
+
+    .modal-box p {
+        font-size: 0.85rem;
+    }
+
+    button {
+        padding: 12px 18px;
+        font-size: 0.7rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>A Universe Named After You</h1>
+        <p>Some stars deserve their own sky ✨</p>
+    </div>
+
+    <div class="hero-bottom">
+        <p>Somewhere between stars and dreams...</p>
+        <div class="scroll-text">SCROLL DOWN ↓</div>
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="note">
+        <h2>A Little Something For You ♡</h2>
+
+        <p>
+            I don't know how many galaxies exist, or how many stars
+            the universe holds. But I know this little corner of the
+            internet was made to remind one person that she can make
+            someone's ordinary day feel extraordinary.
+            <br><br>
+            That's all. Just a little thought from me. ♡
+        </p>
+
+        <div class="buttons">
+            <button onclick="openSecrets()">OPEN A LITTLE SECRET ✨</button>
+            <button onclick="startWish()">MAKE A WISH 🌙</button>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    MADE WITH A LITTLE STARDUST AND A LOT OF THOUGHTS ♡
+</footer>
+
+<!-- SECRET SLIDES -->
+
+<div class="modal" id="secretModal">
+    <div class="modal-box">
+
+        <button class="close" onclick="closeSecrets()">×</button>
+
+        <div class="slide-number" id="slideNumber">01 / 05</div>
+
+        <h2 id="slideTitle"></h2>
+        <p id="slideText"></p>
+
+        <div class="modal-controls">
+            <button id="backButton" onclick="previousSlide()">← BACK</button>
+            <button id="nextButton" onclick="nextSlide()">NEXT →</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- WISH MODAL -->
+
+<div class="modal" id="wishModal">
+    <div class="modal-box">
+
+        <button class="close" onclick="closeWish()">×</button>
+
+        <div class="wish-star">✦</div>
+
+        <h2 id="wishTitle">Close your eyes...</h2>
+
+        <p id="wishInstruction">
+            Think of one little wish. Don't tell anyone.
+            Just keep it in your heart. ♡
+        </p>
+
+        <p class="wish-message" id="wishMessage">
+            I hope the universe gives you everything your heart quietly wishes for.
+            And a little extra happiness along the way. ✨
+        </p>
+
+        <button id="wishButton" onclick="beginWish()" style="margin-top:25px;">
+            I'M READY ✨
+        </button>
+
+        <button id="wishCloseButton" onclick="closeWish()" style="display:none; margin-top:25px;">
+            KEEP SMILING ♡
+        </button>
+
+    </div>
+</div>
+
+<script>
+
+/* Secret messages */
+
+const secrets = [
+    {
+        title: "RAS MALAI 🍮",
+        text: "I know you love rasmalai, but honestly, even the sweetest rasmalai isn't as sweet as you. And that's saying something. 🤭"
+    },
+    {
+        title: "JHUMKAS 💗",
+        text: "You love jhumkas, and I get why. They make everything prettier. Although, I think they have some serious competition when you're wearing them. 💗"
+    },
+    {
+        title: "A LITTLE PENDANT 🥹",
+        text: "A pendant rests close to your heart. If I could choose one for you, I'd pick something that reminds you how special you are. 🥹"
+    },
+    {
+        title: "MOMOS 😂",
+        text: "I might have to compete with momos for your attention. But I'd happily share the last one with you. That's how serious this is. 😂"
+    },
+    {
+        title: "A LITTLE ABOUT ME ❤️",
+        text: "I don't have a galaxy to give you, or a million perfect words. Just a little website, a lot of thoughts about you, and a genuine wish to make you smile. Maybe that's my little way of saying you matter to me. ❤️"
+    }
+];
+
+let currentSlide = 0;
+
+function openSecrets() {
+    currentSlide = 0;
+    showSlide();
+    document.getElementById("secretModal").classList.add("active");
+}
+
+function closeSecrets() {
+    document.getElementById("secretModal").classList.remove("active");
+}
+
+function showSlide() {
+    const slide = secrets[currentSlide];
+
+    document.getElementById("slideTitle").textContent = slide.title;
+    document.getElementById("slideText").textContent = slide.text;
+
+    document.getElementById("slideNumber").textContent =
+        String(currentSlide + 1).padStart(2, "0") + " / 05";
+
+    document.getElementById("backButton").style.visibility =
+        currentSlide === 0 ? "hidden" : "visible";
+
+    document.getElementById("nextButton").textContent =
+        currentSlide === secrets.length - 1 ? "FINISH ♡" : "NEXT →";
+}
+
+function nextSlide() {
+    if (currentSlide < secrets.length - 1) {
+        currentSlide++;
+        showSlide();
+    } else {
+        closeSecrets();
+    }
+}
+
+function previousSlide() {
+    if (currentSlide > 0) {
+        currentSlide--;
+        showSlide();
+    }
+}
+
+/* Wish and shooting stars */
+
+let shootingInterval = null;
+let wishTimeout = null;
+
+function startWish() {
+    clearInterval(shootingInterval);
+    clearTimeout(wishTimeout);
+
+    document.getElementById("wishTitle").textContent = "Close your eyes...";
+    document.getElementById("wishInstruction").style.display = "block";
+    document.getElementById("wishMessage").style.display = "none";
+    document.getElementById("wishButton").style.display = "inline-block";
+    document.getElementById("wishCloseButton").style.display = "none";
+
+    document.getElementById("wishModal").classList.add("active");
+}
+
+function beginWish() {
+    document.getElementById("wishButton").style.display = "none";
+    document.getElementById("wishInstruction").style.display = "none";
+    document.getElementById("wishTitle").textContent = "Make a wish ✨";
+
+    createShootingStar();
+    shootingInterval = setInterval(createShootingStar, 650);
+
+    wishTimeout = setTimeout(() => {
+        clearInterval(shootingInterval);
+
+        document.querySelectorAll(".shooting-star").forEach(star => {
+            star.remove();
+        });
+
+        document.getElementById("wishTitle").textContent = "A wish for you ♡";
+        document.getElementById("wishMessage").style.display = "block";
+        document.getElementById("wishCloseButton").style.display = "inline-block";
+    }, 10000);
+}
+
+function createShootingStar() {
+    const star = document.createElement("div");
+    star.className = "shooting-star";
+
+    star.style.left = Math.random() * 85 + "vw";
+    star.style.animationDuration = (1.5 + Math.random()) + "s";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 3000);
+}
+
+function closeWish() {
+    clearInterval(shootingInterval);
+    clearTimeout(wishTimeout);
+
+    document.querySelectorAll(".shooting-star").forEach(star => {
+        star.remove();
+    });
+
+    document.getElementById("wishModal").classList.remove("active");
+}
+
+/* Floating background stars */
+
+for (let i = 0; i < 45; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDelay = Math.random() * 4 + "s";
+    star.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+    document.body.appendChild(star);
+}
+
+/* Escape key closes modals */
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeSecrets();
+        closeWish();
+    }
+});
+
+</script>
+
+</body>
+</html>
